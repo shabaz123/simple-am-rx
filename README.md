@@ -34,3 +34,4 @@
 | SW1         | 1   | PN12S               | C&K/Littelfuse PN12S latching switch                         | 
 | n/a         | 1   | Earphones           | Crystal earpiece or normal earphones/headphines              |
 | n/a         | 1   | Button Cap          | Plastic cap for switch, 2.8x2.8 hole (avail from AliExpress) |
+| n/a         | 1   | Tuning Wheel        | Plastic tuning wheel and screw (or DIY, possibly difficult)  |
