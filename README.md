@@ -33,3 +33,4 @@
 | R12         | 1   | 4.7k                | 1/4W or 1/8W resistor                                        | 
 | SW1         | 1   | PN12S               | C&K/Littelfuse PN12S latching switch                         | 
 | n/a         | 1   | Earphones           | Crystal earpiece or normal earphones/headphines              |
+| n/a         | 1   | Button Cap          | Plastic cap for switch, 2.8x2.8 hole (avail from AliExpress) |
