@@ -114,7 +114,7 @@ If you prefer **LTspice** or another SPICE simulator, open [`sim_version/AM_Rece
 | C5,C10      | 2   | 10u                 | Electrolytic Capacitor, 5mm dia, 10V minimum                 |
 | C6          | 1   | CBM-444HF           | Variable Tuning Cap, CBM-444HF or BF443                      |
 | C7          | 1   | 22p                 | Ceramic capacitor (Disc or MLCC), 2.5mm pitch                |
-| C8          | 1   | 47p                 | Ceramic capacitor (Disc or MLCC), 2.5mm pitch                |
+| C8          | 1   | 100p                | Ceramic capacitor (Disc or MLCC), 2.5mm pitch                |
 | C11         | 1   | 2.2u                | Electrolytic Capacitor, 5mm dia, 10V minimum                 |
 | D1          | 1   | 1N5711              | Schottky Diode DO-35, Alternative might be BAT-42 (untested) |
 | D2          | 1   | RED                 | 3mm LED, high efficiency                                     |
