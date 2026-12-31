@@ -1,4 +1,4 @@
-.title Simple AM receiver - standalone ngspice simulation
+.title Simple AM receiver - spice simulation
 * 9 V supply; 1 MHz carrier, 1 kHz modulation, 80% depth.
 * Original KiCad circuit values and connections retained.
 * V1 provides unity AC excitation in series with the AM source.
