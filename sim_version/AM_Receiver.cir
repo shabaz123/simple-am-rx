@@ -1,0 +1,127 @@
+.title Simple AM receiver - standalone ngspice simulation
+* 9 V supply; 1 MHz carrier, 1 kHz modulation, 80% depth.
+* Original KiCad circuit values and connections retained.
+* V1 provides unity AC excitation in series with the AM source.
+* For transient plots: run, then plot v(/rf_amplified) v(/audio_out)
+* For AC: ac dec 100 100k 100Meg (linearized circuit).
+* Q1 gate DC return is through the supplied JFET model; no resistor added.
+
+* .save all
+.tran 25n 4m 0 25n
+R7 Net-_D1-K_ 0 470k
+C8 Net-_D1-K_ 0 100p
+C9 Net-_D1-K_ Net-_Q3-G_ 100n
+R9 Net-_Q3-G_ 0 2.2Meg
+C11 Net-_Q3-S_ /AUDIO_OUT 2.2u
+R10 Net-_Q3-S_ 0 2.2k
+JQ3 V+ Net-_Q3-G_ Net-_Q3-S_ BF256B
+R11 /AUDIO_OUT 0 100k
+R1 V+ Net-_Q2-B_ 10k
+Q2 Net-_Q2-C_ Net-_Q2-B_ Net-_Q1-D_ BC549/550
+R2 Net-_Q2-B_ 0 10k
+L3 Net-_L2-Pad2_ Net-_Q2-C_ 1m
+R3 V+ Net-_Q2-C_ 22k
+L2 V+ Net-_L2-Pad2_ 1m
+C1 Net-_Q2-B_ 0 100.1n
+C3 Net-_Q2-C_ /RF_AMPLIFIED 10n
+R101 /RF_AMPLIFIED 0 100k
+D1 /RF_AMPLIFIED Net-_D1-K_ DI_1N5711WS
+C2 Net-_Q1-S_ 0 100n
+R4 Net-_Q1-S_ 0 1k
+C101 /RF_SIGNAL Net-_Q1-G_ 10n
+JQ1 Net-_Q1-D_ Net-_Q1-G_ Net-_Q1-S_ BF256B
+V2 V+ 0 DC 9
+V1 AM_REF 0 DC 0 AC 1
+B1 /RF_SIGNAL AM_REF v=10m*(1+0.8*sin(6283.185307*time))*sin(6283185.307*time)
+
+* Embedded model: 1N5711.lib
+* DIODES INCORPORATED AND ITS AFFILIATED COMPANIES AND SUBSIDIARIES (COLLECTIVELY, "DIODES")
+* PROVIDE THESE SPICE MODELS AND DATA (COLLECTIVELY, THE "SM DATA") "AS IS" AND WITHOUT ANY
+* REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED, INCLUDING ANY WARRANTY OF MERCHANTABILITY
+* OR FITNESS FOR A PARTICULAR PURPOSE, ANY WARRANTY ARISING FROM COURSE OF DEALING OR COURSE OF
+* PERFORMANCE, OR ANY WARRANTY THAT ACCESS TO OR OPERATION OF THE SM DATA WILL BE UNINTERRUPTED,
+* OR THAT THE SM DATA OR ANY SIMULATION USING THE SM DATA WILL BE ERROR FREE. TO THE MAXIMUM
+* EXTENT PERMITTED BY LAW, IN NO EVENT WILL DIODES BE LIABLE FOR ANY DIRECT OR INDIRECT,
+* SPECIAL, INCIDENTAL, PUNITIVE OR CONSEQUENTIAL DAMAGES ARISING OUT OF OR IN CONNECTION WITH
+* THE PRODUCTION OR USE OF SM DATA, HOWEVER CAUSED AND UNDER WHATEVER CAUSE OF ACTION OR THEORY
+* OF LIABILITY BROUGHT (INCLUDING, WITHOUT LIMITATION, UNDER ANY CONTRACT, NEGLIGENCE OR OTHER
+* TORT THEORY OF LIABILITY), EVEN IF DIODES HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES,
+* AND DIODES' TOTAL LIABILITY (WHETHER IN CONTRACT, TORT OR OTHERWISE) WITH REGARD TO THE SM
+* DATA WILL NOT, IN THE AGGREGATE, EXCEED ANY SUMS PAID BY YOU TO DIODES FOR THE SM DATA.
+
+
+
+*SRC=1N5711WS;DI_1N5711WS;Diodes;Si;  70.0V  15.0mA  1.00ns   Diodes Inc.
+.MODEL DI_1N5711WS D  ( IS=315n RS=2.80 BV=70.0 IBV=10.0u
++ CJO=2.00p  M=0.333 N=2.03 TT=1.44n )
+
+* Embedded model: BC549.lib
+* BC549/550 NPN EPITAXIAL SILICON TRANSISTOR ELECTRICAL PARAMETERS
+*--------------------------------------------------------------------
+* Switching and Amplifier
+* Vcbo & Vceo: BC549(Vcbo:30V / Vceo:30V)
+*              BC550(Vcbo:50V / Vceo:45V)
+*--------------------------------------------------------------------
+* MODEL PARAMETERS FROM MEASURED DATA: BC549
+*--------------------------------------------------------------------
+.MODEL  BC549/550 NPN
++ LEVEL = 1
++ IS    = 2.24183E-14
++ NF    = 0.996496
++ ISE   = 1.90217E-14
++ NE    = 2
++ BF    = 228.4
++ IKF   = 0.211766
++ VAF   = 161.939
++ NR    = 0.993
++ ISC   = 4.7863E-15
++ NC    = 0.996
++ BR    = 12.1807
++ IKR   = 0.3423
++ VAR   = 123.229
++ RB    = 167.033
++ IRB   = 7.079458E-05
++ RBM   = 1.12256
++ RE    = 0.036
++ RC    = 0.79
++ XTB   = 1.65
++ EG    = 1.1737
++ XTI   = 3
++ CJE   = 1.87E-11
++ VJE   = 0.732
++ MJE   = 0.33
++ CJC   = 6.16E-12
++ VJC   = 0.395
++ MJC   = 0.251
++ XCJC  = 0.6192
++ FC    = 0.5
++ TF    = 518.15E-12
++ XTF   = 10
++ VTF   = 10
++ ITF   = 1
++ TR    = 10.000E-9
+* -------------------------------------------------------------------
+* FAIRCHILD       CASE: TO-92        PID: BC549/550
+* APR-12-2001 CREATION
+
+* Embedded model: BF256B.lib
+.MODEL BF256B NJF(
++ VTO=-2.3085
++ BETA=1.09045m
++ BETATCE=-0.5
++ LAMBDA=2.31754E-2
++ RD=7.77648
++ RS=7.77648
++ CGS=2.00000p
++ CGD=2.20000p
++ PB=9.91494E-1
++ IS=2.59121E-16
++ XTI=3
++ AF=1
++ FC=0.5
++ N=1
++ NR=2
++ MFG=PHILIPS
++ )
+
+.end
